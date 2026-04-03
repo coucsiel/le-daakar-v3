@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Le Daakar — Commandes</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --or:#C9A84C;--or2:#E8C96A;--or-dim:#8B6F2E;--creme:#F5EDD6;
+  --rouge:#8B1A1A;--rouge2:#A82020;--rouge-vif:#C0392B;
+  --noir:#0A0804;--noir2:#130F08;--noir3:#1C1610;
+  --gris:#2A231A;--gris2:#362D20;
+  --texte:#F0E8D0;--texte2:#A89060;
+  --vert:#2D5A3D;--vert2:#3D7A52;--r:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Josefin Sans',sans-serif;background:var(--noir);color:var(--texte);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(201,168,76,.02) 40px,rgba(201,168,76,.02) 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(201,168,76,.02) 40px,rgba(201,168,76,.02) 41px);pointer-events:none;z-index:0}
+
+/* HEADER */
+.header{background:linear-gradient(180deg,#0A0804,#130F08);border-bottom:1px solid rgba(201,168,76,.2);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 4px 30px rgba(0,0,0,.7)}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-emblem{width:34px;height:34px;flex-shrink:0}
+.logo-text{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--or);letter-spacing:4px;line-height:1}
+.logo-sub{font-size:8px;color:var(--texte2);letter-spacing:3px;text-transform:uppercase;margin-top:2px;display:block}
+.header-right{display:flex;gap:7px;align-items:center}
+.sync-indicator{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--texte2);letter-spacing:1.5px;text-transform:uppercase}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--vert2);animation:pulse 2s infinite}
+.sync-dot.off{background:var(--rouge-vif);animation:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.btn-icon{background:rgba(42,35,26,.8);border:1px solid rgba(201,168,76,.18);color:var(--texte2);width:36px;height:36px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s}
+.btn-icon:hover{border-color:var(--or);color:var(--or)}
+
+/* NAV */
+.nav-tabs{display:flex;background:var(--noir2);border-bottom:1px solid rgba(201,168,76,.12);overflow-x:auto;scrollbar-width:none;position:sticky;top:55px;z-index:100}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{flex:0 0 auto;padding:11px 16px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--texte2);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.nav-tab.active{color:var(--or);border-bottom-color:var(--or)}
+.nav-tab:hover:not(.active){color:var(--texte)}
+
+.main{padding:14px 16px;max-width:1280px;margin:0 auto;position:relative;z-index:1}
+.page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--or);letter-spacing:2px;line-height:1}
+.section-sub{font-size:9px;color:var(--texte2);letter-spacing:2.5px;text-transform:uppercase;margin-top:4px}
+
+/* BOUTONS */
+.btn-gold{background:linear-gradient(135deg,var(--or),var(--or2));color:var(--noir);border:none;padding:10px 18px;border-radius:var(--r);font-family:'Josefin Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;box-shadow:0 2px 12px rgba(201,168,76,.25)}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(201,168,76,.4)}
+.btn-ghost{background:transparent;color:var(--texte2);border:1px solid rgba(201,168,76,.25);padding:9px 14px;border-radius:var(--r);font-family:'Josefin Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btn-ghost:hover{border-color:var(--or);color:var(--or)}
+.btn-red{background:var(--rouge);color:white;border:none;padding:9px 14px;border-radius:var(--r);font-family:'Josefin Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .2s}
+.btn-red:hover{background:var(--rouge2)}
+.btn-green{background:var(--vert);color:white;border:none;padding:9px 14px;border-radius:var(--r);font-family:'Josefin Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .2s}
+.btn-green:hover{background:var(--vert2)}
+.btn-sm{flex:1;padding:8px 10px;border-radius:7px;font-size:9px;font-weight:700;letter-spacing:1px;cursor:pointer;border:none;font-family:'Josefin Sans',sans-serif;transition:all .2s;text-transform:uppercase}
+.btn-sm.rouge{background:var(--rouge);color:white}.btn-sm.vert{background:var(--vert);color:white}
+.btn-sm.or{background:linear-gradient(135deg,var(--or),var(--or2));color:var(--noir)}
+.btn-sm.gris{background:var(--gris2);color:var(--texte2)}.btn-sm:hover{opacity:.85;transform:translateY(-1px)}
+
+/* TABLES PLAN */
+.tables-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:9px}
+.table-card{background:var(--noir2);border:1px solid rgba(201,168,76,.1);border-radius:var(--r);padding:13px 10px;cursor:pointer;transition:all .25s;text-align:center;position:relative;overflow:hidden}
+.table-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.06),transparent);opacity:0;transition:opacity .2s}
+.table-card:hover{border-color:rgba(201,168,76,.45);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.table-card:hover::after{opacity:1}
+.table-card.occupied{border-color:rgba(139,26,26,.5);background:linear-gradient(135deg,#130808,#0A0804)}
+.table-card.free{border-color:rgba(45,90,61,.45);background:linear-gradient(135deg,#081309,#0A0804)}
+.table-num{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--or);line-height:1}
+.table-nom{font-size:9px;color:var(--or-dim);letter-spacing:2px;text-transform:uppercase;margin-top:1px;font-style:italic}
+.table-label{font-size:9px;color:var(--texte2);letter-spacing:2px;text-transform:uppercase;margin-top:1px}
+.table-status{font-size:9px;font-weight:700;margin-top:7px;padding:3px 8px;border-radius:20px;display:inline-block;letter-spacing:1px;text-transform:uppercase}
+.table-status.libre{background:rgba(45,90,61,.3);color:#5fad78}
+.table-status.occupee{background:rgba(139,26,26,.35);color:#e06060}
+.table-covers{font-size:10px;color:var(--texte2);margin-top:3px}
+
+/* COMMANDE */
+.commande-layout{display:grid;grid-template-columns:1fr 330px;gap:14px;min-height:70vh}
+@media(max-width:860px){.commande-layout{grid-template-columns:1fr}.panier-sticky{order:-1}}
+
+.cat-scroll{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-pill{flex:0 0 auto;background:var(--gris);border:1px solid rgba(201,168,76,.12);color:var(--texte2);padding:7px 14px;border-radius:30px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;white-space:nowrap}
+.cat-pill.active{background:linear-gradient(135deg,var(--or),var(--or2));color:var(--noir);border-color:transparent;box-shadow:0 2px 10px rgba(201,168,76,.3)}
+.cat-pill:hover:not(.active){border-color:var(--or);color:var(--or)}
+
+.cat-sep{font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:600;color:var(--or-dim);letter-spacing:3px;text-transform:uppercase;padding:14px 0 8px;display:flex;align-items:center;gap:10px}
+.cat-sep::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.15),transparent)}
+
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.menu-item{background:var(--noir2);border:1px solid rgba(201,168,76,.09);border-radius:var(--r);padding:12px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.menu-item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--or),var(--or2));opacity:0;transition:opacity .2s}
+.menu-item:hover:not(.indispo){border-color:rgba(201,168,76,.38);box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.menu-item:hover:not(.indispo)::before{opacity:1}
+.menu-item.indispo{opacity:.3;cursor:not-allowed}
+.menu-item.indispo::after{content:'INDISPONIBLE';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);background:var(--rouge-vif);color:white;font-size:8px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:1.5px}
+.item-cat{font-size:8px;color:var(--or-dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.item-name{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--texte);line-height:1.25}
+.item-desc{font-size:10px;color:var(--texte2);margin-top:3px;line-height:1.4;font-style:italic}
+.item-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.item-price{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--or)}
+.item-price small{font-size:10px;font-weight:400;color:var(--texte2)}
+.item-add{background:linear-gradient(135deg,var(--or),var(--or2));color:var(--noir);border:none;width:26px;height:26px;border-radius:7px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;transition:all .15s;line-height:1}
+.item-add:hover{transform:scale(1.15);box-shadow:0 2px 8px rgba(201,168,76,.4)}
+
+/* PANIER */
+.panier-sticky{position:sticky;top:108px}
+.panier-panel{background:linear-gradient(170deg,var(--noir2),var(--noir3));border:1px solid rgba(201,168,76,.18);border-radius:14px;display:flex;flex-direction:column;max-height:76vh;box-shadow:0 8px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(201,168,76,.08)}
+.panier-head{padding:13px 15px;border-bottom:1px solid rgba(201,168,76,.12);display:flex;justify-content:space-between;align-items:center}
+.panier-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--or)}
+.panier-sub{font-size:9px;color:var(--texte2);letter-spacing:1px;text-align:right}
+.panier-items{flex:1;overflow-y:auto;padding:10px 13px;scrollbar-width:thin;scrollbar-color:var(--or-dim) var(--noir2)}
+.panier-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(201,168,76,.07)}
+.panier-item:last-child{border-bottom:none}
+.panier-qty{display:flex;align-items:center;gap:4px}
+.qty-btn{background:var(--gris);border:1px solid rgba(201,168,76,.12);color:var(--texte);width:22px;height:22px;border-radius:5px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s;line-height:1}
+.qty-btn:hover{border-color:var(--or);color:var(--or)}
+.qty-num{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--or);min-width:18px;text-align:center}
+.p-name{flex:1;font-size:11px;line-height:1.3}
+.p-price{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:700;color:var(--or)}
+.panier-foot{padding:11px 14px;border-top:1px solid rgba(201,168,76,.12)}
+.note-field{background:var(--gris);border:1px solid rgba(201,168,76,.13);border-radius:7px;color:var(--texte);padding:8px 10px;font-family:'Josefin Sans',sans-serif;font-size:10px;width:100%;resize:none;height:42px;margin-bottom:9px}
+.note-field::placeholder{color:var(--texte2)}
+.note-field:focus{outline:none;border-color:var(--or)}
+.sep-line{height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.25),transparent);margin:8px 0}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.total-label{font-size:9px;color:var(--texte2);letter-spacing:2px;text-transform:uppercase}
+.total-amount{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--or)}
+.btn-cuisine{width:100%;padding:12px;background:linear-gradient(135deg,var(--rouge),#A82020);color:white;border:none;border-radius:var(--r);font-family:'Josefin Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-bottom:6px;box-shadow:0 2px 12px rgba(139,26,26,.35)}
+.btn-cuisine:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(139,26,26,.5)}
+.btn-addition{width:100%;padding:11px;background:linear-gradient(135deg,var(--vert),#3D7A52);color:white;border:none;border-radius:var(--r);font-family:'Josefin Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-bottom:6px}
+.btn-addition:hover{opacity:.9;transform:translateY(-1px)}
+
+/* SEARCH */
+.search-wrap{position:relative;margin-bottom:13px}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--texte2)}
+.search-bar{background:var(--gris);border:1px solid rgba(201,168,76,.13);border-radius:9px;color:var(--texte);padding:11px 14px 11px 34px;font-family:'Josefin Sans',sans-serif;font-size:11px;width:100%}
+.search-bar::placeholder{color:var(--texte2)}
+.search-bar:focus{outline:none;border-color:var(--or)}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex}
+.modal{background:linear-gradient(160deg,var(--noir2),var(--noir3));border:1px solid rgba(201,168,76,.22);border-radius:16px;padding:22px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.8),inset 0 1px 0 rgba(201,168,76,.08)}
+.modal-orn{text-align:center;font-family:'Cormorant Garamond',serif;font-size:10px;color:var(--or-dim);letter-spacing:3px;text-transform:uppercase;margin-bottom:4px}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--or);margin-bottom:15px;text-align:center}
+.modal-actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.form-group{margin-bottom:13px}
+.label-sm{font-size:9px;color:var(--texte2);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;display:block}
+.input-text{background:var(--gris);border:1px solid rgba(201,168,76,.18);border-radius:8px;color:var(--texte);padding:10px 12px;font-family:'Josefin Sans',sans-serif;font-size:12px;width:100%}
+.input-text:focus{outline:none;border-color:var(--or)}
+.covers-sel{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0}
+.cover-btn{background:var(--gris);border:1px solid rgba(201,168,76,.18);color:var(--texte);width:40px;height:40px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;font-family:'Josefin Sans',sans-serif}
+.cover-btn.selected{background:linear-gradient(135deg,var(--or),var(--or2));color:var(--noir);border-color:transparent}
+
+/* TICKET */
+.ticket{background:#fff;color:#111;font-family:'Courier New',monospace;padding:18px;border-radius:7px;font-size:11px;white-space:pre-line;line-height:1.7}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:9px;margin-bottom:18px}
+.stat-card{background:linear-gradient(135deg,var(--noir2),var(--noir3));border:1px solid rgba(201,168,76,.13);border-radius:var(--r);padding:14px;text-align:center;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--or),var(--or2))}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--or);line-height:1}
+.stat-label{font-size:8px;color:var(--texte2);letter-spacing:2px;text-transform:uppercase;margin-top:5px}
+
+/* TABLE DATA */
+.data-table{width:100%;border-collapse:collapse;font-size:11px}
+.data-table th{background:var(--gris);padding:9px 11px;text-align:left;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--texte2)}
+.data-table td{padding:9px 11px;border-bottom:1px solid rgba(201,168,76,.05)}
+.data-table tr:hover td{background:rgba(201,168,76,.02)}
+
+/* ORDERS */
+.orders-list{display:flex;flex-direction:column;gap:10px}
+.order-card{background:linear-gradient(135deg,var(--noir2),var(--noir3));border:1px solid rgba(201,168,76,.13);border-radius:var(--r);padding:13px 15px;position:relative;overflow:hidden}
+.order-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--or),var(--or2))}
+.order-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.order-badge{background:linear-gradient(135deg,var(--or),var(--or2));color:var(--noir);font-weight:700;font-size:11px;padding:3px 11px;border-radius:20px;font-family:'Cormorant Garamond',serif;letter-spacing:1px}
+.order-time{font-size:9px;color:var(--texte2);letter-spacing:1px}
+.order-item-row{display:flex;justify-content:space-between;padding:3px 0;font-size:11px}
+.order-total-row{display:flex;justify-content:space-between;font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--or);border-top:1px solid rgba(201,168,76,.1);margin-top:7px;padding-top:7px}
+.order-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+
+/* DISPO */
+.dispo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px;margin-bottom:18px}
+.dispo-item{background:var(--noir2);border:1px solid rgba(201,168,76,.09);border-radius:var(--r);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dispo-name{font-size:11px;font-weight:600}
+.dispo-price{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--or);margin-top:1px}
+.toggle-switch{position:relative;width:40px;height:21px;flex-shrink:0}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:#333;border-radius:21px;cursor:pointer;transition:.3s}
+.toggle-slider:before{content:'';position:absolute;left:3px;top:3px;width:15px;height:15px;background:white;border-radius:50%;transition:.3s}
+input:checked+.toggle-slider{background:var(--vert2)}
+input:checked+.toggle-slider:before{transform:translateX(19px)}
+
+/* GESTION */
+.tables-config{display:flex;flex-direction:column;gap:7px}
+.tcfg-row{background:var(--noir2);border:1px solid rgba(201,168,76,.1);border-radius:var(--r);padding:11px 13px;display:flex;align-items:center;gap:11px}
+.tcfg-num{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--or);min-width:36px;text-align:center}
+.tcfg-info{flex:1}
+
+/* HIST */
+.hist-card{background:var(--noir2);border:1px solid rgba(201,168,76,.1);border-radius:var(--r);margin-bottom:7px;overflow:hidden}
+.hist-card-head{padding:10px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background .2s}
+.hist-card-head:hover{background:var(--gris)}
+.hist-card-body{padding:0 13px 13px;display:none;border-top:1px solid rgba(201,168,76,.07)}
+.hist-card-body.open{display:block}
+.badge-statut{padding:3px 8px;border-radius:11px;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.badge-statut.payee{background:rgba(45,90,61,.3);color:#5fad78}
+.badge-statut.en_cours{background:rgba(200,160,0,.13);color:var(--or)}
+
+/* CLOTURE */
+.cloture-warn{background:rgba(139,26,26,.18);border:1px solid rgba(139,26,26,.35);border-radius:var(--r);padding:13px;margin-bottom:14px;font-size:11px;line-height:1.7}
+.card-section{background:var(--noir2);border:1px solid rgba(201,168,76,.1);border-radius:var(--r);padding:15px;margin-bottom:14px}
+.card-sec-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--or);margin-bottom:11px;letter-spacing:1px}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:40px;color:var(--texte2)}
+.empty-state .icon{font-size:36px;margin-bottom:10px;opacity:.4}
+.empty-state p{font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+
+.filter-btn{background:var(--gris);border:1px solid rgba(201,168,76,.13);color:var(--texte2);padding:6px 13px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:'Josefin Sans',sans-serif;transition:all .2s}
+.filter-btn.active{background:linear-gradient(135deg,var(--or),var(--or2));color:var(--noir);border-color:transparent}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,var(--noir2),var(--gris));border:1px solid rgba(201,168,76,.35);color:var(--texte);padding:11px 20px;border-radius:30px;font-size:11px;font-weight:600;letter-spacing:.5px;z-index:2000;transition:transform .3s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.7)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-wrap">
+    <svg class="logo-emblem" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="30" cy="40" rx="16" ry="12" fill="#C9A84C"/>
+      <polygon points="30,4 34,20 26,20" fill="#C9A84C"/>
+      <polygon points="30,4 56,22 52,26 30,12 8,26 4,22" fill="#C9A84C" opacity=".7"/>
+      <line x1="30" y1="4" x2="30" y2="20" stroke="#C9A84C" stroke-width="4" stroke-linecap="round"/>
+      <line x1="4" y1="24" x2="16" y2="32" stroke="#C9A84C" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="56" y1="24" x2="44" y2="32" stroke="#C9A84C" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="logo-text">LE DAAKAR</div>
+      <span class="logo-sub">Système de commandes</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="sync-indicator"><span class="sync-dot" id="sync-dot"></span><span id="sync-text">SYNC</span></div>
+    <button class="btn-icon" onclick="showTab('cloture')">🔒</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-tabs">
+  <div class="nav-tab active" id="tab-tables" onclick="showTab('tables')">🪑 Tables</div>
+  <div class="nav-tab" id="tab-commandes" onclick="showTab('commandes')">📝 En cours</div>
+  <div class="nav-tab" id="tab-historique" onclick="showTab('historique')">📋 Historique</div>
+  <div class="nav-tab" id="tab-recap" onclick="showTab('recap')">📊 Récap</div>
+  <div class="nav-tab" id="tab-admin" onclick="showTab('admin')">⚙️ Dispos</div>
+  <div class="nav-tab" id="tab-gestion" onclick="showTab('gestion')">🏠 Tables</div>
+  <div class="nav-tab" id="tab-cloture" onclick="showTab('cloture')">🔒 Clôture</div>
+</div>
+
+<!-- TABLES -->
+<div class="main" id="view-tables">
+  <div class="page-header">
+    <div><div class="section-title">Plan de Salle</div><div class="section-sub">Le Daakar — 112 Rue Damrémont 75018</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-ghost" onclick="showTab('gestion')">⚙️ Gérer</button>
+      <button class="btn-gold" onclick="openNewTableModal()">+ Ouvrir une table</button>
+    </div>
+  </div>
+  <div class="tables-grid" id="tables-grid"></div>
+</div>
+
+<!-- COMMANDE -->
+<div class="main" id="view-commande" style="display:none">
+  <div class="page-header">
+    <div><div class="section-title" id="commande-title">Table —</div><div class="section-sub" id="commande-info"></div></div>
+    <button class="btn-ghost" onclick="showTab('tables')">← Retour</button>
+  </div>
+  <div class="commande-layout">
+    <div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-bar" type="text" placeholder="Rechercher un plat, un vin, une boisson..." id="search-menu" oninput="filterMenu()">
+      </div>
+      <div class="cat-scroll" id="menu-cats"></div>
+      <div id="menu-content"></div>
+    </div>
+    <div class="panier-sticky">
+      <div class="panier-panel">
+        <div class="panier-head">
+          <div class="panier-title" id="panier-title">Commande</div>
+          <div class="panier-sub" id="panier-sub"></div>
+        </div>
+        <div class="panier-items" id="panier-items">
+          <div class="empty-state"><div class="icon">🍽️</div><p>Sélectionnez des articles</p></div>
+        </div>
+        <div class="panier-foot">
+          <textarea class="note-field" id="note-cuisine" placeholder="Note cuisine (allergie, cuisson...)"></textarea>
+          <div class="sep-line"></div>
+          <div class="total-row"><span class="total-label">Total</span><span class="total-amount" id="panier-total">0,00 €</span></div>
+          <button class="btn-cuisine" onclick="envoyerCuisine()">🔔 Envoyer en cuisine</button>
+          <button class="btn-addition" onclick="imprimerAddition()">🧾 Imprimer l'addition</button>
+          <button class="btn-ghost" style="width:100%;text-align:center;margin-top:5px;font-size:9px" onclick="viderPanier()">🗑️ Vider le panier</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EN COURS -->
+<div class="main" id="view-commandes" style="display:none">
+  <div class="page-header"><div><div class="section-title">Commandes en cours</div><div class="section-sub">Service actif</div></div></div>
+  <div class="orders-list" id="orders-list"></div>
+</div>
+
+<!-- HISTORIQUE -->
+<div class="main" id="view-historique" style="display:none">
+  <div class="page-header">
+    <div><div class="section-title">Historique</div><div class="section-sub">Toutes les commandes — jamais supprimées</div></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <input type="date" class="input-text" id="hist-date" style="width:150px" onchange="renderHistorique()">
+      <button class="btn-ghost" onclick="document.getElementById('hist-date').value='';renderHistorique()">Tout</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap">
+    <button class="filter-btn active" onclick="setHF('all',this)">Toutes</button>
+    <button class="filter-btn" onclick="setHF('en_cours',this)">En cours</button>
+    <button class="filter-btn" onclick="setHF('payee',this)">Payées</button>
+  </div>
+  <div id="historique-list"></div>
+</div>
+
+<!-- RÉCAP -->
+<div class="main" id="view-recap" style="display:none">
+  <div class="page-header">
+    <div><div class="section-title">Récapitulatif</div><div class="section-sub" id="recap-date-sub"></div></div>
+    <button class="btn-gold" onclick="imprimerRecap()">🖨️ Imprimer</button>
+  </div>
+  <div class="stats-row" id="recap-stats"></div>
+  <div class="card-section"><div class="card-sec-title">Commandes du jour</div><table class="data-table"><thead><tr><th>Heure</th><th>Table</th><th>Cvts</th><th>Total</th><th>Statut</th><th></th></tr></thead><tbody id="recap-tbody"></tbody></table></div>
+  <div class="card-section"><div class="card-sec-title">Top ventes</div><div id="top-ventes"></div></div>
+</div>
+
+<!-- DISPOS -->
+<div class="main" id="view-admin" style="display:none">
+  <div class="page-header"><div><div class="section-title">Disponibilités</div><div class="section-sub">Tous les plats et boissons</div></div></div>
+  <div id="dispo-sections"></div>
+</div>
+
+<!-- GESTION TABLES -->
+<div class="main" id="view-gestion" style="display:none">
+  <div class="page-header">
+    <div><div class="section-title">Gestion Tables</div><div class="section-sub">Configuration du plan de salle</div></div>
+    <button class="btn-gold" onclick="openAddModal()">+ Ajouter</button>
+  </div>
+  <div class="tables-config" id="tables-config"></div>
+</div>
+
+<!-- CLÔTURE -->
+<div class="main" id="view-cloture" style="display:none">
+  <div class="page-header"><div><div class="section-title">Clôture de Journée</div><div class="section-sub">Archivage permanent — aucune suppression</div></div></div>
+  <div class="cloture-warn">⚠️ <strong>Important</strong> — La clôture archive toutes les commandes du jour dans PostgreSQL. Elles restent consultables dans l'historique pour toujours.</div>
+  <div id="cloture-recap"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn-gold" onclick="imprimerRecap()">🖨️ Imprimer récap</button>
+    <button class="btn-red" onclick="cloturerJournee()">🔒 Clôturer la journée</button>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-table">
+  <div class="modal">
+    <div class="modal-orn">— Le Daakar —</div>
+    <div class="modal-title">Ouvrir une table</div>
+    <div class="form-group"><label class="label-sm">Table</label><select class="input-text" id="modal-table-select"></select></div>
+    <div class="form-group">
+      <label class="label-sm">Nombre de couverts</label>
+      <div class="covers-sel" id="covers-sel">
+        <button class="cover-btn" onclick="selCover(1)">1</button><button class="cover-btn" onclick="selCover(2)">2</button>
+        <button class="cover-btn" onclick="selCover(3)">3</button><button class="cover-btn" onclick="selCover(4)">4</button>
+        <button class="cover-btn" onclick="selCover(5)">5</button><button class="cover-btn" onclick="selCover(6)">6</button>
+        <button class="cover-btn" onclick="selCover(8)">8</button><button class="cover-btn" onclick="selCover(10)">10</button>
+        <button class="cover-btn" onclick="selCover(12)">12</button>
+      </div>
+    </div>
+    <div class="form-group"><label class="label-sm">Serveur(se)</label><input class="input-text" type="text" id="modal-serveur" placeholder="Prénom"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-table')">Annuler</button>
+      <button class="btn-gold" onclick="ouvrirTable()">Ouvrir</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-add-table">
+  <div class="modal">
+    <div class="modal-title">Ajouter une table</div>
+    <div class="form-group"><label class="label-sm">Numéro (1-99)</label><input class="input-text" type="number" id="add-num" min="1" max="99" placeholder="Ex: 21"></div>
+    <div class="form-group"><label class="label-sm">Nom / Zone (optionnel)</label><input class="input-text" type="text" id="add-nom" placeholder="Ex: Terrasse, Bar, VIP..."></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-add-table')">Annuler</button>
+      <button class="btn-gold" onclick="addTable()">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-edit-table">
+  <div class="modal">
+    <div class="modal-title">Modifier la table</div>
+    <input type="hidden" id="edit-old">
+    <div class="form-group"><label class="label-sm">Numéro</label><input class="input-text" type="number" id="edit-num" min="1" max="99"></div>
+    <div class="form-group"><label class="label-sm">Nom / Zone</label><input class="input-text" type="text" id="edit-nom" placeholder="Ex: Terrasse..."></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-edit-table')">Annuler</button>
+      <button class="btn-gold" onclick="saveEdit()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-ticket">
+  <div class="modal">
+    <div class="modal-title">🔔 Bon de cuisine</div>
+    <div class="ticket" id="ticket-content"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-ticket')">Fermer</button>
+      <button class="btn-gold" onclick="printEl('ticket-content')">🖨️ Imprimer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-addition">
+  <div class="modal">
+    <div class="modal-title">🧾 Addition</div>
+    <div class="ticket" id="addition-content"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-addition')">Fermer</button>
+      <button class="btn-gold" onclick="printEl('addition-content')">🖨️ Imprimer</button>
+      <button class="btn-green" onclick="cloturerTable()">✅ Clôturer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-recap">
+  <div class="modal">
+    <div class="modal-title">📊 Récap journée</div>
+    <div class="ticket" id="recap-print-content"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal('modal-recap')">Fermer</button>
+      <button class="btn-gold" onclick="printEl('recap-print-content')">🖨️ Imprimer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ================================================================
+// MENU COMPLET LE DAAKAR (2 cartes)
+// ================================================================
+const MENU=[
+  // ENTRÉES
+  {id:'en1',cat:'Entrées',name:'Pastels',desc:'Au thon ou à la viande hachée',price:6,dispo:true},
+  {id:'en2',cat:'Entrées',name:'Nems',desc:'Au poulet ou aux crevettes',price:6,dispo:true},
+  {id:'en3',cat:'Entrées',name:'Oeuf Mayo',desc:'À la sénégalaise',price:6,dispo:true},
+  {id:'en4',cat:'Entrées',name:'Filet de Hareng',desc:'Mariné',price:6,dispo:true},
+  // SALADES
+  {id:'sa1',cat:'Salades',name:'Daakaroise Signature',desc:'Fruits de saison, saumon frais, avocat, touche tropicale',price:18,dispo:true},
+  {id:'sa2',cat:'Salades',name:'Burrata',desc:'Roquette, burrata, tomate',price:17,dispo:true},
+  {id:'sa3',cat:'Salades',name:'César',desc:'Laitue croquante, poulet grillé, parmesan, sauce cesar',price:18,dispo:true},
+  {id:'sa4',cat:'Salades',name:'Océan',desc:'Thon, laitue, tomate, concombre, oignons rouges',price:16,dispo:true},
+  // SPÉCIALITÉS DAAKAR
+  {id:'sd1',cat:'Spéc. Daakar',name:'Thiep Poisson',desc:'Riz cuit sauce rouge, poisson, légumes',price:20,dispo:true},
+  {id:'sd2',cat:'Spéc. Daakar',name:'Thiep Poulet',desc:'Riz cuit sauce rouge, poulet, légumes',price:15,dispo:true},
+  {id:'sd3',cat:'Spéc. Daakar',name:'Mafé Viande',desc:'Sauce arachide, bœuf, légumes, riz blanc',price:15,dispo:true},
+  {id:'sd4',cat:'Spéc. Daakar',name:'Mafé Poulet',desc:'Sauce arachide, poulet, légumes, riz blanc',price:15,dispo:true},
+  {id:'sd5',cat:'Spéc. Daakar',name:'Yassa Poisson',desc:'Poisson frit, sauce oignons, riz blanc',price:20,dispo:true},
+  {id:'sd6',cat:'Spéc. Daakar',name:'Yassa Poulet',desc:'Poulet, sauce oignons et olives, riz blanc',price:15,dispo:true},
+  {id:'sd7',cat:'Spéc. Daakar',name:'Soupe Kandja / Gombo',desc:'Gombo, poisson, viande, fruits de mer',price:18,dispo:true},
+  // SPÉCIALITÉS DU CENTRE
+  {id:'sc1',cat:'Spéc. Centre',name:'Madessu / Haricots',desc:'Haricots viande, sauce tomates africaines',price:15,dispo:true},
+  {id:'sc2',cat:'Spéc. Centre',name:'Makayabou / Morue',desc:'Morue salée, oignons et épices',price:25,dispo:true},
+  {id:'sc3',cat:'Spéc. Centre',name:'Ndole Royal',desc:'Feuilles ndolé, arachide, viande, poisson fumé, crevettes',price:23,dispo:true},
+  {id:'sc4',cat:'Spéc. Centre',name:'Poulet DG',desc:'Poulet mijoté, plantains, légumes',price:15,dispo:true},
+  {id:'sc5',cat:'Spéc. Centre',name:'Poulet Mayo',desc:'Poulet braisé, sauce mayonnaise',price:18,dispo:true},
+  {id:'sc6',cat:'Spéc. Centre',name:'Garba',desc:'Thon frit, attiéké',price:15,dispo:true},
+  // GRILLADES
+  {id:'gr1',cat:'Grillades',name:'Dorade Braisée',desc:'Sauce maison',price:25,dispo:true},
+  {id:'gr2',cat:'Grillades',name:'Bar Braisé',desc:'Sauce maison',price:25,dispo:true},
+  {id:'gr3',cat:'Grillades',name:'Capitaine Braisé',desc:'Sauce maison',price:30,dispo:true},
+  {id:'gr4',cat:'Grillades',name:'Malangwa Braisé',desc:'Sauce maison',price:25,dispo:true},
+  {id:'gr5',cat:'Grillades',name:'Gambas',desc:'Entières grillées',price:25,dispo:true},
+  {id:'gr6',cat:'Grillades',name:'Dibi',desc:'Côtes d\'agneau feu de bois',price:23,dispo:true},
+  {id:'gr7',cat:'Grillades',name:'Brochettes de Bœuf',desc:'Avec salade',price:16,dispo:true},
+  {id:'gr8',cat:'Grillades',name:'Souris d\'Agneau',desc:'Purée maison',price:25,dispo:true},
+  {id:'gr9',cat:'Grillades',name:'Choukouya',desc:'Agneau grillé',price:25,dispo:true},
+  {id:'gr10',cat:'Grillades',name:'Pièce du Boucher',desc:'Entrecôte sauce bleu',price:25,dispo:true},
+  {id:'gr11',cat:'Grillades',name:'Brochettes de Poulet',desc:'',price:14,dispo:true},
+  {id:'gr12',cat:'Grillades',name:'1/2 Poulet Braisé',desc:'Sauce maison',price:18,dispo:true},
+  {id:'gr13',cat:'Grillades',name:'Ailes de Poulet',desc:'Marinées, sauce maison',price:15,dispo:true},
+  {id:'gr14',cat:'Grillades',name:'Pintade',desc:'Au feu de bois',price:18,dispo:true},
+  {id:'gr15',cat:'Grillades',name:'Mix Grill Le Daakar',desc:'À partager — Dibi, Brochettes, Poulet Braisé & Gambas + garnitures',price:100,dispo:true},
+  // VOYAGES CULINAIRES
+  {id:'vc1',cat:'Voyages Culinaires',name:'Foutou Banane Sauce Graine',desc:'Mercredis — Côte d\'Ivoire — purée banane plantain, noix de palme',price:20,dispo:true},
+  {id:'vc2',cat:'Voyages Culinaires',name:'Fumbwa / Coco',desc:'Jeudis — Congo — feuilles fumbwa mijotées, sauce arachide',price:20,dispo:true},
+  // GARNITURES
+  {id:'ga1',cat:'Garnitures',name:'Frites',desc:'',price:5,dispo:true},
+  {id:'ga2',cat:'Garnitures',name:'Riz blanc',desc:'',price:5,dispo:true},
+  {id:'ga3',cat:'Garnitures',name:'Bananes plantains',desc:'',price:5,dispo:true},
+  {id:'ga4',cat:'Garnitures',name:'Haricots verts',desc:'',price:5,dispo:true},
+  {id:'ga5',cat:'Garnitures',name:'Frites de patates douces',desc:'',price:6,dispo:true},
+  {id:'ga6',cat:'Garnitures',name:'Smoulé',desc:'',price:3,dispo:true},
+  {id:'ga7',cat:'Garnitures',name:'Chikwanga',desc:'',price:3,dispo:true},
+  {id:'ga8',cat:'Garnitures',name:'Bananes vapeur',desc:'',price:7,dispo:true},
+  // DESSERTS
+  {id:'de1',cat:'Desserts',name:'Thiackry',desc:'',price:5,dispo:true},
+  {id:'de2',cat:'Desserts',name:'Tarte aux Pommes',desc:'',price:5,dispo:true},
+  {id:'de3',cat:'Desserts',name:'Mousse au Chocolat',desc:'',price:5,dispo:true},
+  {id:'de4',cat:'Desserts',name:'Crème Brûlée',desc:'',price:5,dispo:true},
+  {id:'de5',cat:'Desserts',name:'Café Gourmand',desc:'',price:8,dispo:true},
+  // COCKTAILS & SIGNATURES
+  {id:'co1',cat:'Cocktails',name:'Bissap Maison',desc:'Hibiscus, menthe fraîche',price:5,dispo:true},
+  {id:'co2',cat:'Cocktails',name:'Bouye Frappé',desc:'Baobab vanille',price:6,dispo:true},
+  {id:'co3',cat:'Cocktails',name:'Gingembre Citron Vert',desc:'',price:6,dispo:true},
+  {id:'co4',cat:'Cocktails',name:'Cocktail Téranga',desc:'Rhum, ananas, bissap',price:11,dispo:true},
+  {id:'co5',cat:'Cocktails',name:'Pina Colada',desc:'',price:13,dispo:true},
+  {id:'co6',cat:'Cocktails',name:'Mojito Fraise ou Bissap',desc:'',price:11,dispo:true},
+  {id:'co7',cat:'Cocktails',name:'Sex on the Beach',desc:'',price:13,dispo:true},
+  {id:'co8',cat:'Cocktails',name:'La Dakaroise',desc:'Rhum, gingembre, citron',price:11,dispo:true},
+  // VINS ROUGES
+  {id:'vr1',cat:'Vins Rouges',name:'Bourgogne Rouge',desc:'Bouteille',price:30,dispo:true},
+  {id:'vr2',cat:'Vins Rouges',name:'Bordeaux',desc:'Bouteille',price:25,dispo:true},
+  {id:'vr3',cat:'Vins Rouges',name:'Merlot',desc:'Bouteille',price:25,dispo:true},
+  {id:'vr4',cat:'Vins Rouges',name:'Côtes du Rhône Rouge',desc:'Bouteille',price:25,dispo:true},
+  {id:'vr5',cat:'Vins Rouges',name:'Grands Crus',desc:'Bouteille',price:450,dispo:true},
+  // VINS ROSÉS
+  {id:'vro1',cat:'Vins Rosés',name:'Cabernet Rosé',desc:'Bouteille',price:20,dispo:true},
+  {id:'vro2',cat:'Vins Rosés',name:'Côte de Provence',desc:'Bouteille',price:25,dispo:true},
+  {id:'vro3',cat:'Vins Rosés',name:'Bourgogne Rosé',desc:'Bouteille',price:30,dispo:true},
+  {id:'vro4',cat:'Vins Rosés',name:'Côtes du Rhône Rosé',desc:'Bouteille',price:25,dispo:true},
+  {id:'vro5',cat:'Vins Rosés',name:'Syra Rosé',desc:'Bouteille',price:30,dispo:true},
+  // VINS BLANCS
+  {id:'vb1',cat:'Vins Blancs',name:'Chardonnay',desc:'Bouteille',price:25,dispo:true},
+  {id:'vb2',cat:'Vins Blancs',name:'Pouilly Fumé',desc:'Bouteille',price:35,dispo:true},
+  {id:'vb3',cat:'Vins Blancs',name:'Montbazillac',desc:'Bouteille',price:25,dispo:true},
+  {id:'vb4',cat:'Vins Blancs',name:'Chablis',desc:'Bouteille',price:30,dispo:true},
+  // VINS AU VERRE
+  {id:'vv1',cat:'Vins au Verre',name:'Rouge Sélection',desc:'Verre',price:6,dispo:true},
+  {id:'vv2',cat:'Vins au Verre',name:'Blanc Sélection',desc:'Verre',price:6,dispo:true},
+  {id:'vv3',cat:'Vins au Verre',name:'Rosé Sélection',desc:'Verre',price:6,dispo:true},
+  // CHAMPAGNES
+  {id:'ch1',cat:'Champagnes',name:'Dom Pérignon',desc:'Bouteille',price:350,dispo:true},
+  {id:'ch2',cat:'Champagnes',name:'Ruinart Brut',desc:'Bouteille',price:150,dispo:true},
+  {id:'ch3',cat:'Champagnes',name:'Ruinart Blanc',desc:'Bouteille',price:180,dispo:true},
+  {id:'ch4',cat:'Champagnes',name:'Veuve Cliquot',desc:'Bouteille',price:100,dispo:true},
+  {id:'ch5',cat:'Champagnes',name:'Laurent Perrier',desc:'Bouteille',price:100,dispo:true},
+  {id:'ch6',cat:'Champagnes',name:'Moët & Chandon',desc:'Bouteille',price:100,dispo:true},
+  {id:'ch7',cat:'Champagnes',name:'Nicolas Feuillate',desc:'Bouteille',price:70,dispo:true},
+  // WHISKY & SPIRITUEUX
+  {id:'wh1',cat:'Whisky',name:'Jack Daniels',desc:'Verre 7€ | Demi 35€ | Bouteille 70€',price:7,dispo:true},
+  {id:'wh2',cat:'Whisky',name:'Black Label',desc:'Verre 6€ | Demi 25€ | Bouteille 50€',price:6,dispo:true},
+  {id:'wh3',cat:'Whisky',name:'Red Label',desc:'Verre 6€ | Demi 25€ | Bouteille 50€',price:6,dispo:true},
+  {id:'wh4',cat:'Whisky',name:'Vodka',desc:'Verre 7€ | Demi 35€ | Bouteille 70€',price:7,dispo:true},
+  {id:'wh5',cat:'Whisky',name:'Chivas 12',desc:'Verre 8€ | Demi 40€ | Bouteille 80€',price:8,dispo:true},
+  {id:'wh6',cat:'Whisky',name:'Chivas 18',desc:'Verre 10€ | Demi 50€ | Bouteille 100€',price:10,dispo:true},
+  {id:'wh7',cat:'Whisky',name:'Rhum Arrangé',desc:'Verre 8€ | Demi 40€ | Bouteille 80€',price:8,dispo:true},
+  {id:'wh8',cat:'Whisky',name:'Cardhu',desc:'Verre 10€ | Demi 50€ | Bouteille 100€',price:10,dispo:true},
+  // APÉRITIFS
+  {id:'ap1',cat:'Apéritifs',name:'Kir au Cassis',desc:'Verre',price:7,dispo:true},
+  {id:'ap2',cat:'Apéritifs',name:'Martini Rouge',desc:'Verre',price:6,dispo:true},
+  {id:'ap3',cat:'Apéritifs',name:'Martini Blanc',desc:'Verre',price:6,dispo:true},
+  {id:'ap4',cat:'Apéritifs',name:'Porto',desc:'Verre',price:6,dispo:true},
+  {id:'ap5',cat:'Apéritifs',name:'Coupe de Champagne',desc:'Verre',price:20,dispo:true},
+  {id:'ap6',cat:'Apéritifs',name:'Pastis',desc:'Verre',price:6,dispo:true},
+  {id:'ap7',cat:'Apéritifs',name:'Ricard',desc:'Verre',price:6,dispo:true},
+  // LIQUEURS
+  {id:'li1',cat:'Liqueurs',name:'Get 27',desc:'Verre',price:6,dispo:true},
+  {id:'li2',cat:'Liqueurs',name:'Hennessy',desc:'Verre',price:10,dispo:true},
+  {id:'li3',cat:'Liqueurs',name:'Armagnac',desc:'Verre',price:10,dispo:true},
+  // BIÈRES
+  {id:'bi1',cat:'Bières',name:'Heineken Pression',desc:'Pression',price:4.50,dispo:true},
+  {id:'bi2',cat:'Bières',name:'Leffe Blonde Pression',desc:'Pression',price:4.50,dispo:true},
+  {id:'bi3',cat:'Bières',name:'Desperados',desc:'65cl 10€ | 33cl 5€',price:5,dispo:true},
+  {id:'bi4',cat:'Bières',name:'Pelforth',desc:'33cl',price:6,dispo:true},
+  {id:'bi5',cat:'Bières',name:'Guinness',desc:'65cl 12€ | 33cl 6€',price:6,dispo:true},
+  {id:'bi6',cat:'Bières',name:'Leffe',desc:'65cl 10€ | 33cl 5€',price:5,dispo:true},
+  {id:'bi7',cat:'Bières',name:'Heineken',desc:'65cl 7€ | 33cl 3,50€',price:3.50,dispo:true},
+  {id:'bi8',cat:'Bières',name:'1664',desc:'65cl 7€ | 33cl 3,50€',price:3.50,dispo:true},
+  // EAUX & SOFTS
+  {id:'es1',cat:'Eaux & Softs',name:'Coca / Fanta / Orangina',desc:'',price:5,dispo:true},
+  {id:'es2',cat:'Eaux & Softs',name:'Schweppes / Sprite',desc:'',price:5,dispo:true},
+  {id:'es3',cat:'Eaux & Softs',name:'Top',desc:'',price:7,dispo:true},
+  {id:'es4',cat:'Eaux & Softs',name:'Evian',desc:'',price:5,dispo:true},
+  {id:'es5',cat:'Eaux & Softs',name:'Perrier',desc:'',price:5,dispo:true},
+  {id:'es6',cat:'Eaux & Softs',name:'San Pellegrino',desc:'',price:5,dispo:true},
+  // BOISSONS CHAUDES
+  {id:'bc1',cat:'Boissons Chaudes',name:'Thé',desc:'',price:5,dispo:true},
+  {id:'bc2',cat:'Boissons Chaudes',name:'Café',desc:'',price:2,dispo:true},
+  {id:'bc3',cat:'Boissons Chaudes',name:'Grog',desc:'',price:8,dispo:true},
+];
+
+const ICONS={'Entrées':'🥗','Salades':'🥙','Spéc. Daakar':'🍲','Spéc. Centre':'🫕','Grillades':'🔥','Voyages Culinaires':'✈️','Garnitures':'🍟','Desserts':'🍮','Cocktails':'🍹','Vins Rouges':'🍷','Vins Rosés':'🌹','Vins Blancs':'🥂','Vins au Verre':'🍾','Champagnes':'🫧','Whisky':'🥃','Apéritifs':'🫗','Liqueurs':'🍸','Bières':'🍺','Eaux & Softs':'💧','Boissons Chaudes':'☕'};
+
+// STATE
+const API=(window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1')?'http://localhost:3001/api':'/api';
+let S={tablesDef:[],tablesOpen:{},currentTable:null,currentCart:[],selCovers:0,activeCat:'Tout',journeeOrders:[],_pt:null};
+let hfv='all';
+
+// PERSISTENCE
+function loadLocal(){try{const s=localStorage.getItem('dk-v3');if(s)Object.assign(S,JSON.parse(s));}catch(e){}}
+function saveLocal(){localStorage.setItem('dk-v3',JSON.stringify({tablesDef:S.tablesDef,tablesOpen:S.tablesOpen,journeeOrders:S.journeeOrders}));}
+function initDef(){if(!S.tablesDef?.length){S.tablesDef=Array.from({length:20},(_,i)=>({num:i+1,nom:''}));saveLocal();}}
+function loadDispos(){const d=localStorage.getItem('dk-dispos');if(d){const p=JSON.parse(d);MENU.forEach(m=>{if(p[m.id]!==undefined)m.dispo=p[m.id];});}}
+function saveDispos(){const d={};MENU.forEach(m=>d[m.id]=m.dispo);localStorage.setItem('dk-dispos',JSON.stringify(d));}
+
+async function api(method,path,body){
+  try{const r=await fetch(API+path,{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error();setSS(true);return await r.json();}
+  catch(e){setSS(false);return null;}
+}
+function setSS(on){document.getElementById('sync-dot').classList.toggle('off',!on);document.getElementById('sync-text').textContent=on?'SYNC':'HORS LIGNE';}
+async function sync(){const d=await api('GET','/state');if(d){if(d.tablesDef?.length)S.tablesDef=d.tablesDef;if(d.tablesOpen)S.tablesOpen=d.tablesOpen;if(d.journeeOrders)S.journeeOrders=d.journeeOrders;saveLocal();}}
+async function push(){await api('POST','/state',{tablesDef:S.tablesDef,tablesOpen:S.tablesOpen,journeeOrders:S.journeeOrders});}
+
+// NAV
+const VIEWS=['tables','commande','commandes','historique','recap','admin','gestion','cloture'];
+function showTab(tab){
+  VIEWS.forEach(v=>{const e=document.getElementById('view-'+v);if(e)e.style.display='none';});
+  VIEWS.forEach(t=>{const e=document.getElementById('tab-'+t);if(e)e.classList.remove('active');});
+  const v=document.getElementById('view-'+tab);if(v)v.style.display='block';
+  const t=document.getElementById('tab-'+tab);if(t)t.classList.add('active');
+  if(tab==='tables')renderTables();if(tab==='commandes')renderCommandes();
+  if(tab==='historique')renderHistorique();if(tab==='recap')renderRecap();
+  if(tab==='admin')renderAdmin();if(tab==='gestion')renderGestion();
+  if(tab==='cloture')renderCloture();
+}
+
+// TABLES PLAN DE SALLE
+function renderTables(){
+  const g=document.getElementById('tables-grid');g.innerHTML='';
+  S.tablesDef.forEach(t=>{
+    const o=S.tablesOpen[t.num];
+    const c=document.createElement('div');c.className='table-card '+(o?'occupied':'free');
+    c.onclick=()=>clickTable(t.num);
+    c.innerHTML=`<div class="table-num">${t.num}</div>${t.nom?`<div class="table-nom">${t.nom}</div>`:'<div class="table-label">Table</div>'}<div class="table-status ${o?'occupee':'libre'}">${o?'Occupée':'Libre'}</div>${o?`<div class="table-covers">👤 ${o.covers} cvt${o.covers>1?'s':''}${o.serveur?' · '+o.serveur:''}</div>`:''}`;
+    g.appendChild(c);
+  });
+}
+function clickTable(num){if(S.tablesOpen[num]){S.currentTable=num;S.currentCart=[...(S.tablesOpen[num].cart||[])];openCmdView();}else openNewTableModal(num);}
+function openNewTableModal(pre){
+  const sel=document.getElementById('modal-table-select');sel.innerHTML='';
+  const free=S.tablesDef.filter(t=>!S.tablesOpen[t.num]);
+  if(!free.length){toast('Toutes les tables sont occupées');return;}
+  free.forEach(t=>{const o=document.createElement('option');o.value=t.num;o.textContent=`Table ${t.num}${t.nom?' — '+t.nom:''}`;sel.appendChild(o);});
+  if(pre)sel.value=pre;
+  S.selCovers=0;document.querySelectorAll('.cover-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('modal-serveur').value='';openModal('modal-table');
+}
+function selCover(n){S.selCovers=n;document.querySelectorAll('.cover-btn').forEach(b=>b.classList.toggle('selected',parseInt(b.textContent)===n));}
+function ouvrirTable(){
+  const num=parseInt(document.getElementById('modal-table-select').value);
+  const srv=document.getElementById('modal-serveur').value.trim();
+  if(!num){toast('Sélectionnez une table');return;}
+  if(!S.selCovers){toast('⚠️ Sélectionnez le nombre de couverts');return;}
+  S.tablesOpen[num]={covers:S.selCovers,serveur:srv,cart:[],openedAt:new Date().toISOString()};
+  saveLocal();push();closeModal('modal-table');S.currentTable=num;S.currentCart=[];openCmdView();
+}
+
+// GESTION TABLES
+function renderGestion(){
+  const c=document.getElementById('tables-config');c.innerHTML='';
+  [...S.tablesDef].sort((a,b)=>a.num-b.num).forEach(t=>{
+    const o=S.tablesOpen[t.num];
+    const r=document.createElement('div');r.className='tcfg-row';
+    r.innerHTML=`<div class="tcfg-num">${t.num}</div><div class="tcfg-info"><div style="font-size:12px;font-weight:600">Table ${t.num}${t.nom?` — <em style="color:var(--or-dim)">${t.nom}</em>`:''}</div><div style="font-size:9px;color:var(--texte2);margin-top:2px;letter-spacing:1px">${o?`🔴 OCCUPÉE — ${o.covers} couverts${o.serveur?' · '+o.serveur:''}`:'🟢 LIBRE'}</div></div><div style="display:flex;gap:6px"><button class="btn-ghost" style="font-size:10px;padding:6px 11px" onclick="openEdit(${t.num})">✏️</button>${!o?`<button class="btn-red" style="font-size:10px;padding:6px 9px" onclick="delTable(${t.num})">🗑️</button>`:''}</div>`;
+    c.appendChild(r);
+  });
+}
+function openAddModal(){document.getElementById('add-num').value='';document.getElementById('add-nom').value='';openModal('modal-add-table');}
+function addTable(){
+  const num=parseInt(document.getElementById('add-num').value);const nom=document.getElementById('add-nom').value.trim();
+  if(!num||num<1||num>99){toast('⚠️ Numéro invalide');return;}
+  if(S.tablesDef.find(t=>t.num===num)){toast(`⚠️ Table ${num} existe déjà`);return;}
+  S.tablesDef.push({num,nom});S.tablesDef.sort((a,b)=>a.num-b.num);saveLocal();push();closeModal('modal-add-table');renderGestion();toast(`✅ Table ${num} ajoutée`);
+}
+function openEdit(num){const t=S.tablesDef.find(t=>t.num===num);if(!t)return;document.getElementById('edit-old').value=num;document.getElementById('edit-num').value=t.num;document.getElementById('edit-nom').value=t.nom||'';openModal('modal-edit-table');}
+function saveEdit(){
+  const old=parseInt(document.getElementById('edit-old').value);const num=parseInt(document.getElementById('edit-num').value);const nom=document.getElementById('edit-nom').value.trim();
+  if(!num||num<1||num>99){toast('⚠️ Numéro invalide');return;}
+  if(num!==old&&S.tablesDef.find(t=>t.num===num)){toast(`⚠️ Table ${num} existe déjà`);return;}
+  const idx=S.tablesDef.findIndex(t=>t.num===old);S.tablesDef[idx]={num,nom};
+  if(num!==old&&S.tablesOpen[old]){S.tablesOpen[num]=S.tablesOpen[old];delete S.tablesOpen[old];S.journeeOrders.forEach(o=>{if(o.table===old)o.table=num;});}
+  S.tablesDef.sort((a,b)=>a.num-b.num);saveLocal();push();closeModal('modal-edit-table');renderGestion();toast('✅ Table mise à jour');
+}
+function delTable(num){
+  if(S.tablesOpen[num]){toast('⚠️ Table occupée');return;}
+  if(!confirm(`Supprimer la table ${num} ?`))return;
+  S.tablesDef=S.tablesDef.filter(t=>t.num!==num);saveLocal();push();renderGestion();toast(`✅ Table ${num} supprimée`);
+}
+
+// COMMANDE VIEW
+function openCmdView(){
+  showTab('commande');
+  const t=S.tablesOpen[S.currentTable];const def=S.tablesDef.find(d=>d.num===S.currentTable);
+  document.getElementById('commande-title').textContent=`Table ${S.currentTable}${def?.nom?' — '+def.nom:''}`;
+  document.getElementById('commande-info').textContent=t?`👤 ${t.covers} cvt${t.covers>1?'s':''}${t.serveur?' — '+t.serveur:''} · Depuis ${new Date(t.openedAt).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`:' ';
+  document.getElementById('panier-title').textContent=`Table ${S.currentTable}`;
+  document.getElementById('panier-sub').textContent=t?`${t.covers} cvt${t.covers>1?'s':''}${t.serveur?' · '+t.serveur:''}`:' ';
+  renderCats();filterMenu();renderPanier();
+}
+
+function renderCats(){
+  const cats=['Tout',...new Set(MENU.map(i=>i.cat))];
+  const c=document.getElementById('menu-cats');c.innerHTML='';
+  cats.forEach(cat=>{
+    const b=document.createElement('button');b.className='cat-pill'+(cat===S.activeCat?' active':'');
+    b.textContent=(ICONS[cat]?ICONS[cat]+' ':'')+cat;
+    b.onclick=()=>{S.activeCat=cat;renderCats();filterMenu();};c.appendChild(b);
+  });
+}
+
+function filterMenu(){
+  const q=(document.getElementById('search-menu')?.value||'').toLowerCase();
+  const mc=document.getElementById('menu-content');mc.innerHTML='';
+  const filt=MENU.filter(item=>(S.activeCat==='Tout'||item.cat===S.activeCat)&&(!q||item.name.toLowerCase().includes(q)||item.cat.toLowerCase().includes(q)||item.desc.toLowerCase().includes(q)));
+  if(!filt.length){mc.innerHTML='<div style="color:var(--texte2);font-size:11px;padding:20px;letter-spacing:1px">Aucun article trouvé</div>';return;}
+  if(S.activeCat==='Tout'&&!q){
+    const cats=[...new Set(filt.map(i=>i.cat))];
+    cats.forEach(cat=>{
+      const sep=document.createElement('div');sep.className='cat-sep';sep.textContent=(ICONS[cat]||'')+' '+cat;mc.appendChild(sep);
+      const grid=document.createElement('div');grid.className='menu-grid';
+      filt.filter(i=>i.cat===cat).forEach(item=>grid.appendChild(mkCard(item)));mc.appendChild(grid);
+    });
+  } else {
+    const grid=document.createElement('div');grid.className='menu-grid';filt.forEach(i=>grid.appendChild(mkCard(i)));mc.appendChild(grid);
+  }
+}
+
+function mkCard(item){
+  const div=document.createElement('div');div.className='menu-item'+(item.dispo?'':' indispo');
+  div.innerHTML=`<div class="item-cat">${ICONS[item.cat]||''} ${item.cat}</div><div class="item-name">${item.name}</div>${item.desc?`<div class="item-desc">${item.desc}</div>`:''}<div class="item-footer"><div class="item-price">${item.price.toFixed(2)} <small>€</small></div>${item.dispo?`<button class="item-add" onclick="addToCart('${item.id}')">+</button>`:''}</div>`;
+  return div;
+}
+
+// PANIER
+function addToCart(id){const item=MENU.find(i=>i.id===id);if(!item||!item.dispo)return;const ex=S.currentCart.find(c=>c.id===id);if(ex)ex.qty++;else S.currentCart.push({id:item.id,name:item.name,price:item.price,qty:1,cat:item.cat});syncCart();}
+function chQty(id,d){const i=S.currentCart.findIndex(c=>c.id===id);if(i===-1)return;S.currentCart[i].qty+=d;if(S.currentCart[i].qty<=0)S.currentCart.splice(i,1);syncCart();}
+function syncCart(){if(S.tablesOpen[S.currentTable]){S.tablesOpen[S.currentTable].cart=[...S.currentCart];saveLocal();push();}renderPanier();}
+function renderPanier(){
+  const c=document.getElementById('panier-items');
+  if(!S.currentCart.length){c.innerHTML='<div class="empty-state"><div class="icon">🍽️</div><p>Sélectionnez des articles</p></div>';document.getElementById('panier-total').textContent='0,00 €';return;}
+  let total=0;c.innerHTML='';
+  S.currentCart.forEach(item=>{total+=item.price*item.qty;const d=document.createElement('div');d.className='panier-item';d.innerHTML=`<div class="panier-qty"><button class="qty-btn" onclick="chQty('${item.id}',-1)">−</button><span class="qty-num">${item.qty}</span><button class="qty-btn" onclick="chQty('${item.id}',1)">+</button></div><div class="p-name" style="flex:1">${item.name}</div><div class="p-price">${(item.price*item.qty).toFixed(2)} €</div>`;c.appendChild(d);});
+  document.getElementById('panier-total').textContent=total.toFixed(2).replace('.',',')+' €';
+}
+function viderPanier(){if(!confirm('Vider le panier ?'))return;S.currentCart=[];if(S.tablesOpen[S.currentTable]){S.tablesOpen[S.currentTable].cart=[];saveLocal();push();}renderPanier();}
+
+// CUISINE
+function envoyerCuisine(){
+  if(!S.currentCart.length){toast('⚠️ Panier vide !');return;}
+  const note=document.getElementById('note-cuisine')?.value||'';
+  const now=new Date();const h=now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const tD=S.tablesOpen[S.currentTable];const def=S.tablesDef.find(d=>d.num===S.currentTable);
+  let t='BON DE CUISINE — LE DAAKAR\n'+'─'.repeat(32)+'\n';
+  t+=`TABLE : ${S.currentTable}${def?.nom?' ('+def.nom+')':''}\nCOUVERTS : ${tD?.covers||'?'}\nHEURE : ${h}\n`;
+  if(tD?.serveur)t+=`SERVEUR : ${tD.serveur}\n`;
+  t+='─'.repeat(32)+'\n\n';
+  S.currentCart.forEach(i=>{t+=`  ${i.qty}x  ${i.name}\n`;});
+  if(note)t+='\n─'.repeat(32)+'\nNOTE : '+note+'\n';
+  t+='\n'+'─'.repeat(32)+'\nLE DAAKAR — 112 Rue Damrémont 75018';
+  document.getElementById('ticket-content').textContent=t;
+  const order={id:Date.now(),table:S.currentTable,tableName:def?.nom||'',covers:tD?.covers||0,serveur:tD?.serveur||'',items:[...S.currentCart],note,heureStr:h,timestamp:now.toISOString(),total:S.currentCart.reduce((s,i)=>s+i.price*i.qty,0),statut:'en_cours'};
+  S.journeeOrders.push(order);
+  if(S.tablesOpen[S.currentTable])S.tablesOpen[S.currentTable].cart=[];
+  S.currentCart=[];document.getElementById('note-cuisine').value='';
+  saveLocal();push();api('POST','/orders',order);renderPanier();openModal('modal-ticket');
+}
+
+function buildAddition(num){
+  const tD=S.tablesOpen[num];const def=S.tablesDef.find(d=>d.num===num);
+  const orders=S.journeeOrders.filter(o=>o.table===num&&o.statut==='en_cours');
+  const all={};
+  orders.forEach(o=>o.items.forEach(i=>{if(all[i.id])all[i.id].qty+=i.qty;else all[i.id]={...i};}));
+  (S.tablesOpen[num]?.cart||[]).forEach(i=>{if(all[i.id])all[i.id].qty+=i.qty;else all[i.id]={...i};});
+  const items=Object.values(all);const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const now=new Date();
+  let c='       LE DAAKAR\n 112 Rue Damrémont 75018 Paris\n  0758199260 / 0650715188\n'+'─'.repeat(32)+'\n';
+  c+=` Table ${num}${def?.nom?' — '+def.nom:''}  |  ${tD?.covers||'?'} cvt${(tD?.covers||0)>1?'s':''}\n`;
+  c+=` ${now.toLocaleDateString('fr-FR')} ${now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}\n`;
+  if(tD?.serveur)c+=` Servi par : ${tD.serveur}\n`;
+  c+='─'.repeat(32)+'\n';
+  items.forEach(i=>{const l=` ${i.qty}x ${i.name}`;const p=(i.price*i.qty).toFixed(2)+' €';c+=l+' '.repeat(Math.max(1,32-l.length-p.length))+p+'\n';});
+  c+='─'.repeat(32)+'\n';
+  const tva=(total*.1/1.1).toFixed(2)+' €';c+=` TVA (10%)`.padEnd(32-tva.length)+tva+'\n';
+  const tot=total.toFixed(2)+' €';c+=` TOTAL TTC`.padEnd(32-tot.length)+tot+'\n';
+  c+='─'.repeat(32)+'\n Merci de votre visite !\n      À bientôt 🌿\n';
+  return c;
+}
+function imprimerAddition(num){if(!num)num=S.currentTable;document.getElementById('addition-content').textContent=buildAddition(num);S._pt=num;openModal('modal-addition');}
+function cloturerTable(){
+  const num=S._pt||S.currentTable;if(!confirm(`Clôturer table ${num} ?`))return;
+  S.journeeOrders.forEach(o=>{if(o.table===num)o.statut='payee';});delete S.tablesOpen[num];
+  saveLocal();push();closeModal('modal-addition');toast(`✅ Table ${num} clôturée`);
+  if(S.currentTable===num){S.currentTable=null;showTab('tables');}else renderCommandes();
+}
+
+// EN COURS
+function renderCommandes(){
+  const c=document.getElementById('orders-list');c.innerHTML='';
+  const open=Object.keys(S.tablesOpen).map(Number);
+  if(!open.length){c.innerHTML='<div class="empty-state"><div class="icon">✅</div><p>Aucune table ouverte</p></div>';return;}
+  open.sort((a,b)=>a-b).forEach(num=>{
+    const tD=S.tablesOpen[num];const def=S.tablesDef.find(d=>d.num===num);
+    const ords=S.journeeOrders.filter(o=>o.table===num&&o.statut==='en_cours');
+    const all={};ords.forEach(o=>o.items.forEach(i=>{if(all[i.id])all[i.id].qty+=i.qty;else all[i.id]={...i};}));
+    (tD.cart||[]).forEach(i=>{if(all[i.id])all[i.id].qty+=i.qty;else all[i.id]={...i};});
+    const items=Object.values(all);const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+    const card=document.createElement('div');card.className='order-card';
+    card.innerHTML=`<div class="order-head"><span class="order-badge">Table ${num}${def?.nom?' — '+def.nom:''}</span><span class="order-time">👤 ${tD.covers} cvt${tD.covers>1?'s':''}${tD.serveur?' · '+tD.serveur:''}</span></div><div>${items.map(i=>`<div class="order-item-row"><span>${i.qty}× ${i.name}</span><span style="color:var(--texte2)">${(i.price*i.qty).toFixed(2)} €</span></div>`).join('')||'<div style="color:var(--texte2);font-size:10px;letter-spacing:1px">Aucun bon envoyé</div>'}</div>${total>0?`<div class="order-total-row"><span>Total</span><span>${total.toFixed(2)} €</span></div>`:''}<div class="order-actions"><button class="btn-sm or" onclick="goT(${num})">✏️ Commander</button><button class="btn-sm vert" onclick="imprimerAddition(${num})">🧾 Addition</button><button class="btn-sm rouge" onclick="S._pt=${num};cloturerTable()">✅ Clôturer</button></div>`;
+    c.appendChild(card);
+  });
+}
+function goT(num){S.currentTable=num;S.currentCart=[...(S.tablesOpen[num]?.cart||[])];openCmdView();}
+
+// HISTORIQUE
+function setHF(v,btn){hfv=v;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderHistorique();}
+function renderHistorique(){
+  const c=document.getElementById('historique-list');c.innerHTML='';
+  const df=document.getElementById('hist-date')?.value;
+  let ords=[...S.journeeOrders];
+  if(hfv!=='all')ords=ords.filter(o=>o.statut===hfv);
+  if(df)ords=ords.filter(o=>o.timestamp.startsWith(df));
+  ords.sort((a,b)=>b.id-a.id);
+  if(!ords.length){c.innerHTML='<div class="empty-state"><div class="icon">📋</div><p>Aucune commande</p></div>';return;}
+  ords.forEach(o=>{
+    const total=o.items.reduce((s,i)=>s+i.price*i.qty,0);
+    const div=document.createElement('div');div.className='hist-card';
+    div.innerHTML=`<div class="hist-card-head" onclick="this.nextElementSibling.classList.toggle('open')"><div style="display:flex;gap:9px;align-items:center"><span class="order-badge">Table ${o.table}</span><span style="font-size:11px">${o.heureStr} — <strong style="color:var(--or)">${total.toFixed(2)} €</strong> — ${o.covers} cvts</span></div><div style="display:flex;gap:7px;align-items:center"><span class="badge-statut ${o.statut}">${o.statut==='payee'?'Payée':'En cours'}</span><span style="color:var(--texte2)">›</span></div></div><div class="hist-card-body"><div style="margin-top:10px">${o.items.map(i=>`<div class="order-item-row"><span>${i.qty}× ${i.name}</span><span style="color:var(--texte2)">${(i.price*i.qty).toFixed(2)} €</span></div>`).join('')}${o.note?`<div style="margin-top:7px;font-size:10px;color:var(--texte2);font-style:italic;letter-spacing:.5px">📝 ${o.note}</div>`:''}<div style="display:flex;gap:7px;margin-top:11px;flex-wrap:wrap">${o.statut==='en_cours'?`<button class="btn-sm vert" onclick="mkPayee(${o.id})">✅ Marquer payée</button>`:''}<button class="btn-sm gris" onclick="reimpr(${o.id})">🖨️ Réimprimer</button></div></div></div>`;
+    c.appendChild(div);
+  });
+}
+function mkPayee(id){const o=S.journeeOrders.find(o=>o.id===id);if(o){o.statut='payee';saveLocal();push();renderHistorique();toast('✅ Marquée payée');}}
+function reimpr(id){const o=S.journeeOrders.find(o=>o.id===id);if(!o)return;let t=`RÉIMPRESSION — TABLE ${o.table}\n${'─'.repeat(28)}\n${o.heureStr}\n${'─'.repeat(28)}\n\n`;o.items.forEach(i=>{t+=`  ${i.qty}x  ${i.name}\n`;});if(o.note)t+=`\nNOTE : ${o.note}\n`;t+=`\n${'─'.repeat(28)}\nLE DAAKAR`;document.getElementById('ticket-content').textContent=t;openModal('modal-ticket');}
+
+// RÉCAP
+function renderRecap(){
+  const today=new Date().toISOString().slice(0,10);
+  document.getElementById('recap-date-sub').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const ords=S.journeeOrders.filter(o=>o.timestamp.startsWith(today));
+  const tCA=ords.reduce((s,o)=>s+o.total,0);
+  document.getElementById('recap-stats').innerHTML=`<div class="stat-card"><div class="stat-num">${ords.length}</div><div class="stat-label">Commandes</div></div><div class="stat-card"><div class="stat-num">${tCA.toFixed(0)} €</div><div class="stat-label">C.A.</div></div><div class="stat-card"><div class="stat-num">${ords.length?(tCA/ords.length).toFixed(0):0} €</div><div class="stat-label">Ticket moyen</div></div><div class="stat-card"><div class="stat-num">${new Set(ords.map(o=>o.table)).size}</div><div class="stat-label">Tables</div></div><div class="stat-card"><div class="stat-num">${ords.filter(o=>o.statut==='payee').length}</div><div class="stat-label">Payées</div></div><div class="stat-card"><div class="stat-num">${ords.filter(o=>o.statut==='en_cours').length}</div><div class="stat-label">En cours</div></div>`;
+  const tb=document.getElementById('recap-tbody');tb.innerHTML='';
+  [...ords].reverse().forEach(o=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${o.heureStr}</td><td>T${o.table}${o.tableName?' — '+o.tableName:''}</td><td>${o.covers}</td><td style="color:var(--or);font-weight:700">${o.total.toFixed(2)} €</td><td><span class="badge-statut ${o.statut}">${o.statut==='payee'?'Payée':'En cours'}</span></td><td><button class="btn-sm gris" style="min-width:unset;padding:3px 7px;font-size:9px" onclick="reimpr(${o.id})">🖨️</button></td>`;tb.appendChild(tr);});
+  const vm={};ords.forEach(o=>o.items.forEach(i=>{if(!vm[i.name])vm[i.name]={qty:0,ca:0};vm[i.name].qty+=i.qty;vm[i.name].ca+=i.price*i.qty;}));
+  const top=Object.entries(vm).sort((a,b)=>b[1].qty-a[1].qty).slice(0,10);
+  document.getElementById('top-ventes').innerHTML=top.length?top.map(([n,v],i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(201,168,76,.06)"><div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--or);min-width:20px">${i+1}</span><span style="font-size:11px">${n}</span></div><div style="text-align:right"><div style="font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--or);font-weight:700">${v.qty}×</div><div style="font-size:9px;color:var(--texte2)">${v.ca.toFixed(2)} €</div></div></div>`).join(''):'<p style="color:var(--texte2);font-size:11px;letter-spacing:1px">Aucune vente</p>';
+}
+function imprimerRecap(){
+  const today=new Date().toISOString().slice(0,10);
+  const ords=S.journeeOrders.filter(o=>o.timestamp.startsWith(today));
+  const tCA=ords.reduce((s,o)=>s+o.total,0);const now=new Date();
+  let c='   RÉCAPITULATIF JOURNÉE\n        LE DAAKAR\n'+'─'.repeat(32)+'\n Date : '+now.toLocaleDateString('fr-FR')+'\n Heure : '+now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'\n'+'─'.repeat(32)+'\n\n';
+  c+=` Commandes    : ${ords.length}\n Tables       : ${new Set(ords.map(o=>o.table)).size}\n CA total     : ${tCA.toFixed(2)} €\n Ticket moyen : ${ords.length?(tCA/ords.length).toFixed(2):'0.00'} €\n\n`;
+  c+='─'.repeat(32)+'\n DÉTAIL\n'+'─'.repeat(32)+'\n';
+  ords.forEach(o=>{c+=` ${o.heureStr}  T${o.table}  ${o.total.toFixed(2)}€  ${o.statut==='payee'?'✅':'⏳'}\n`;});
+  c+='\n'+'─'.repeat(32)+'\n TOP VENTES\n'+'─'.repeat(32)+'\n';
+  const vm={};ords.forEach(o=>o.items.forEach(i=>{if(!vm[i.name])vm[i.name]={qty:0};vm[i.name].qty+=i.qty;}));
+  Object.entries(vm).sort((a,b)=>b[1].qty-a[1].qty).slice(0,10).forEach(([n,v])=>{c+=` ${v.qty}x  ${n}\n`;});
+  document.getElementById('recap-print-content').textContent=c;openModal('modal-recap');
+}
+
+// CLÔTURE
+function renderCloture(){
+  const today=new Date().toISOString().slice(0,10);
+  const ords=S.journeeOrders.filter(o=>o.timestamp.startsWith(today));
+  const p=ords.filter(o=>o.statut==='payee');const ec=ords.filter(o=>o.statut==='en_cours');
+  const tCA=ords.reduce((s,o)=>s+o.total,0);const ot=Object.keys(S.tablesOpen);
+  document.getElementById('cloture-recap').innerHTML=`<div class="card-section"><div class="card-sec-title">Bilan du ${new Date().toLocaleDateString('fr-FR')}</div><div class="stats-row" style="margin-bottom:0"><div class="stat-card"><div class="stat-num">${ords.length}</div><div class="stat-label">Commandes</div></div><div class="stat-card"><div class="stat-num">${tCA.toFixed(0)} €</div><div class="stat-label">C.A.</div></div><div class="stat-card"><div class="stat-num">${p.length}</div><div class="stat-label">Payées</div></div><div class="stat-card"><div class="stat-num" style="color:${ec.length?'#e06060':'#5fad78'}">${ec.length}</div><div class="stat-label">Non payées</div></div></div></div>${ot.length?`<div class="cloture-warn">⚠️ <strong>${ot.length} table${ot.length>1?'s':''} encore ouverte${ot.length>1?'s':''} :</strong> ${ot.map(n=>'Table '+n).join(', ')}</div>`:`<div class="cloture-warn" style="background:rgba(45,90,61,.18);border-color:var(--vert)">✅ Toutes les tables sont libres.</div>`}`;
+}
+async function cloturerJournee(){
+  const today=new Date().toISOString().slice(0,10);
+  const ords=S.journeeOrders.filter(o=>o.timestamp.startsWith(today));
+  if(!ords.length){toast('Aucune commande à clôturer');return;}
+  if(!confirm(`Clôturer la journée du ${new Date().toLocaleDateString('fr-FR')} ?\n\nArchivage PostgreSQL — aucune suppression.`))return;
+  const tCA=ords.reduce((s,o)=>s+o.total,0);
+  const r=await api('POST','/journees',{date:today,nb_commandes:ords.length,ca_total:tCA,nb_tables:new Set(ords.map(o=>o.table)).size,orders_ids:ords.map(o=>o.id),closed_at:new Date().toISOString()});
+  S.journeeOrders.forEach(o=>{if(o.timestamp.startsWith(today))o.archived=true;});S.tablesOpen={};saveLocal();renderCloture();
+  toast(r?'✅ Journée clôturée et archivée !':'✅ Journée clôturée (local)',4000);
+}
+
+// DISPOS
+function renderAdmin(){
+  const c=document.getElementById('dispo-sections');c.innerHTML='';
+  const cats=[...new Set(MENU.map(i=>i.cat))];
+  cats.forEach(cat=>{
+    const sec=document.createElement('div');
+    const sep=document.createElement('div');sep.className='cat-sep';sep.textContent=(ICONS[cat]||'')+' '+cat;sec.appendChild(sep);
+    const grid=document.createElement('div');grid.className='dispo-grid';
+    MENU.filter(i=>i.cat===cat).forEach(item=>{
+      const div=document.createElement('div');div.className='dispo-item';
+      div.innerHTML=`<div><div class="dispo-name">${item.name}</div><div class="dispo-price">${item.price.toFixed(2)} €</div></div><label class="toggle-switch"><input type="checkbox" ${item.dispo?'checked':''} onchange="togDispo('${item.id}',this.checked)"><span class="toggle-slider"></span></label>`;
+      grid.appendChild(div);
+    });
+    sec.appendChild(grid);c.appendChild(sec);
+  });
+}
+function togDispo(id,val){const item=MENU.find(i=>i.id===id);if(item){item.dispo=val;saveDispos();api('POST','/dispos',{item_id:id,dispo:val});toast(val?`✅ ${item.name} disponible`:`🚫 ${item.name} indisponible`);}}
+
+// UTILS
+function printEl(id){const txt=document.getElementById(id).textContent;const w=window.open('','_blank','width=420,height=650');w.document.write(`<html><head><title>Le Daakar</title><style>body{font-family:'Courier New',monospace;font-size:13px;padding:20px;line-height:1.7}pre{white-space:pre-wrap}</style></head><body><pre>${txt}</pre></body></html>`);w.document.close();w.print();}
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+document.querySelectorAll('.modal-overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show');});});
+function toast(msg,d=2800){const e=document.getElementById('toast');e.textContent=msg;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),d);}
+
+// INIT
+async function init(){
+  loadLocal();loadDispos();initDef();
+  await sync();
+  renderTables();showTab('tables');
+  setInterval(()=>{const nb=Object.keys(S.tablesOpen).length;const el=document.getElementById('tab-commandes');if(el)el.textContent=`📝 En cours${nb>0?` (${nb})`:''}`;},3000);
+  setInterval(sync,12000);
+}
+init();
+</script>
+</body>
+</html>
